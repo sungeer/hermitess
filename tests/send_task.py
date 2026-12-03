@@ -1,6 +1,5 @@
 """submit a time-consuming task"""
 import os
-import uuid
 
 from celery import Celery
 
@@ -11,9 +10,11 @@ celery = Celery(broker=BROKER_URL, backend=BACKEND_URL)
 
 
 def main():
-    task_id = str(uuid.uuid4())
-    celery.send_task('demo.sleep', kwargs={'seconds': 5}, task_id=task_id)
-    print(task_id)
+    result = celery.send_task(
+        'demo.sleep',
+        kwargs={'seconds': 5}
+    )
+    print(result.id)
 
 
 if __name__ == '__main__':
