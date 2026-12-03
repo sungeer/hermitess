@@ -8,7 +8,7 @@ logger = get_task_logger(__name__)
 
 
 @app.task(name='demo.sleep')
-def sleep_task(seconds: float = 10) -> dict:
+def sleep_task(seconds: float = 7) -> dict:
     logger.info('sleep_task start: seconds=%s', seconds)
 
     started = time.monotonic()

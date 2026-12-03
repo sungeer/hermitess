@@ -1,19 +1,25 @@
 ﻿
-pip cache purge  # 清除缓存
+pip cache purge
 
 pip freeze > requirements.txt
 pip install -r requirements.txt
 
 
+PYTHONUTF8=1
 
-# 升级
+
+# up
 python -m pip install --upgrade Celery
 
 
-# 开发环境
+# dev
 python -m pip install Celery redis python-dotenv pytest
 
 
+# run
+.venv/Scripts/celery.exe -A src.main:app worker --loglevel=INFO
 
-PYTHONUTF8=1
+
+# run task
+.venv/Scripts/python.exe tests/send_task.py --seconds 5 --count 2
 
