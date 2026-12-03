@@ -1,0 +1,19 @@
+
+
+
+
+
+# dev
+.venv/Scripts/celery.exe -A src.main:app worker --loglevel=INFO
+
+
+# prod
+.venv/Scripts/celery.exe --workdir=C:/Pojos/hermitess -A src.main:app worker --loglevel=INFO --logfile=logs/worker-%n.log
+
+
+# run task
+.venv/Scripts/python.exe tests/send_task.py --seconds 5 --count 2
+
+
+
+

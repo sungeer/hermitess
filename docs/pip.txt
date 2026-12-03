@@ -16,10 +16,9 @@ python -m pip install --upgrade Celery
 python -m pip install Celery redis python-dotenv pytest
 
 
-# run
-.venv/Scripts/celery.exe -A src.main:app worker --loglevel=INFO
 
 
-# run task
-.venv/Scripts/python.exe tests/send_task.py --seconds 5 --count 2
+
+
+
 
