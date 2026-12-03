@@ -8,7 +8,7 @@
 
 
 # prod
-.venv/Scripts/celery.exe --workdir=C:/Pojos/hermitess -A src.main:app worker --loglevel=INFO --logfile=logs/worker-%n.log
+.venv/Scripts/celery.exe --workdir=/srv -A src.main:app worker --loglevel=INFO --logfile=logs/worker-%n.log
 
 
 # run task
