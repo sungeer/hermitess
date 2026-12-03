@@ -1,15 +1,18 @@
 import time
 
-from celery.utils.log import get_task_logger
+from loguru import logger
+from celery import current_task
 
 from src.main import app
-
-logger = get_task_logger(__name__)
+from src.core.ctx import task_id_var
 
 
 @app.task(name='demo.sleep')
 def sleep_task(seconds: float = 7) -> dict:
-    logger.info('sleep_task start: seconds=%s', seconds)
+    task_id = current_task.request.id
+    task_id_var.set(task_id)
+
+    logger.info('start, seconds={}', seconds)
 
     started = time.monotonic()
 
@@ -17,6 +20,6 @@ def sleep_task(seconds: float = 7) -> dict:
 
     elapsed = round(time.monotonic() - started, 3)
 
-    logger.info('sleep_task done: elapsed=%s', elapsed)
+    logger.info('done, elapsed={}', elapsed)
 
     return {'seconds': seconds, 'elapsed': elapsed}

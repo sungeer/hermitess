@@ -1,6 +1,7 @@
 from celery import Celery
 
 from src import settings
+from src.core.logging import setup_logger
 
 
 def create_app():
@@ -10,6 +11,8 @@ def create_app():
         backend=settings.CELERY_RESULT_BACKEND,
         include=list(settings.CELERY_INCLUDE),  # register task
     )
+
+    setup_logger()
 
     celery.conf.update(
         # the backend submits tasks only through the 'task name' string
