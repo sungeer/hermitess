@@ -23,6 +23,6 @@ def sleep_task(seconds: float = 7) -> dict:
 
         logger.info('done, elapsed={}', elapsed)
     finally:
-        task_id_var.reset(token)  # set(None)
+        task_id_var.reset(token)
 
     return {'seconds': seconds, 'elapsed': elapsed}
