@@ -3,7 +3,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-VERSION = '26.1204.1532'
+VERSION = '26.1204.1603'
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

@@ -35,7 +35,7 @@ def setup_logger():
             level='DEBUG',
         )
 
-    log_file = settings.LOG_DIR / f'celery_{{time:YYYY-MM-DD}}.log'
+    log_file = settings.LOG_DIR / f'task_{{time:YYYY-MM-DD}}.log'
 
     logger.add(
         log_file,
